@@ -86,6 +86,8 @@ La demo muestra la idea en pequeño. En [`diseno/`](diseno/) está el diseño co
 - **Plantilla de tarea** con un ejemplo completo y su eval de regresión.
 - **Instrucciones de los tres agentes** y el formato JSON que cada uno le pasa al siguiente.
 
+Los guardrails que vigila este QA están definidos y medidos en el [marco de métricas para agentes de IA](https://github.com/jcerpamonrroy/marco-metricas-agentes-ia), con el mismo LedgerBot.
+
 ## Licencia
 
 [MIT](LICENSE).
