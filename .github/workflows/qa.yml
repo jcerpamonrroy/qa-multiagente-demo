@@ -1,0 +1,29 @@
+name: QA multiagente
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ejecutar el workflow de QA (reglas locales, sin clave de API)
+        run: python run_pipeline.py --salida salida/ci | tee resumen.txt
+      - name: Comprobar que se detectan las 4 causas raíz esperadas
+        run: |
+          grep -q "4/10 casos pasan" resumen.txt
+          grep -q "4 causas raíz" resumen.txt
+          grep -q "4 tareas" resumen.txt
+      - name: Publicar las tareas en el resumen de la ejecución
+        run: cat salida/ci/3_tareas.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salida-qa
+          path: salida/ci/

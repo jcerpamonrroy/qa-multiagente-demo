@@ -1,5 +1,7 @@
 # QA multiagente para un agente de IA
 
+[![QA multiagente](https://github.com/jcerpamonrroy/qa-multiagente-demo/actions/workflows/qa.yml/badge.svg)](https://github.com/jcerpamonrroy/qa-multiagente-demo/actions/workflows/qa.yml)
+
 Demo de un workflow de QA con **tres agentes en cadena** sobre un agente de IA contable:
 
 ```
@@ -60,6 +62,8 @@ python run_pipeline.py --llm
 ```
 
 Los prompts están en [`prompts/`](prompts/).
+
+El workflow también se ejecuta solo en GitHub Actions con cada cambio: comprueba que se detectan las cuatro causas raíz y publica las tareas en el resumen de cada ejecución.
 
 ## Estructura
 
