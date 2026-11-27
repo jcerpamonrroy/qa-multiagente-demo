@@ -76,12 +76,15 @@ run_pipeline.py       ejecuta el workflow completo
 ejemplo_salida/       resultado de una ejecución
 ```
 
-## Qué haría en producción
+## Diseño completo del proceso
 
-- Ejecutarlo cada día con casos reales anonimizados y nuevos casos a partir del feedback de soporte.
-- Leer las trazas desde la herramienta de observabilidad (por ejemplo, Arize Phoenix) en vez de generarlas aquí.
-- Crear las tareas directamente en el gestor del equipo (Linear, Jira…), evitando duplicados con las abiertas.
-- Evaluar al propio agente de diagnóstico: ¿acierta la causa raíz que luego confirma desarrollo?
+La demo muestra la idea en pequeño. En [`diseno/`](diseno/) está el diseño completo de cómo opera un workflow así sobre un agente real, con **LedgerBot**, un agente contable ficticio:
+
+- **Esquema de la traza** en siete niveles: sesión, usuario anonimizado, turno, llamada al LLM, llamada a herramienta, errores y resultado del caso.
+- **15 categorías de causa raíz**, cada una con su señal típica en la traza, y la regla de marcar *confianza baja* en vez de forzar una categoría.
+- **Priorización** en seis dimensiones de 0 a 3, con reglas que pasan por encima del puntaje: una escritura sin confirmar siempre es P0.
+- **Plantilla de tarea** con un ejemplo completo y su eval de regresión.
+- **Instrucciones de los tres agentes** y el formato JSON que cada uno le pasa al siguiente.
 
 ## Licencia
 
