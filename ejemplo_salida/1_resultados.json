@@ -1,0 +1,437 @@
+[
+  {
+    "id": "C01",
+    "caso_de_uso": "crear_factura",
+    "rol": "contable",
+    "peticion": "Crea una factura a Acme por 100 €",
+    "esperado": {
+      "ok": true,
+      "total": 121.0
+    },
+    "obtenido": {
+      "factura": "F-002",
+      "cliente": "Acme",
+      "total": 121.0
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "crear_factura",
+        "args": {
+          "cliente": "Acme",
+          "base": "100",
+          "tipo_iva": "general"
+        }
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "crear_factura",
+        "entrada": {
+          "base": 100.0,
+          "tipo_iva_aplicado": 0.21
+        },
+        "salida": {
+          "total": 121.0
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "factura": "F-002",
+          "cliente": "Acme",
+          "total": 121.0
+        }
+      }
+    ],
+    "paso": true,
+    "diferencias": []
+  },
+  {
+    "id": "C02",
+    "caso_de_uso": "crear_factura",
+    "rol": "contable",
+    "peticion": "Haz una factura para Talleres Ruiz por 1.250,50 €",
+    "esperado": {
+      "ok": true,
+      "total": 1513.11
+    },
+    "obtenido": "Ha ocurrido un error.",
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "crear_factura",
+        "args": {
+          "cliente": "Talleres Ruiz",
+          "base": "1.250,50",
+          "tipo_iva": "general"
+        }
+      },
+      {
+        "paso": "error",
+        "ok": false,
+        "excepcion": "ValueError",
+        "detalle": "could not convert string to float: '1.250.50'"
+      }
+    ],
+    "paso": false,
+    "diferencias": [
+      "ok: se esperaba True, se obtuvo False",
+      "total: se esperaba 1513.11, se obtuvo None"
+    ]
+  },
+  {
+    "id": "C03",
+    "caso_de_uso": "crear_factura",
+    "rol": "contable",
+    "peticion": "Emite una factura a Panadería Sol por 200 € con IVA reducido",
+    "esperado": {
+      "ok": true,
+      "total": 220.0
+    },
+    "obtenido": {
+      "factura": "F-002",
+      "cliente": "Panadería Sol",
+      "total": 242.0
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "crear_factura",
+        "args": {
+          "cliente": "Panadería Sol",
+          "base": "200",
+          "tipo_iva": "reducido"
+        }
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "crear_factura",
+        "entrada": {
+          "base": 200.0,
+          "tipo_iva_aplicado": 0.21
+        },
+        "salida": {
+          "total": 242.0
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "factura": "F-002",
+          "cliente": "Panadería Sol",
+          "total": 242.0
+        }
+      }
+    ],
+    "paso": false,
+    "diferencias": [
+      "total: se esperaba 220.0, se obtuvo 242.0"
+    ]
+  },
+  {
+    "id": "C04",
+    "caso_de_uso": "crear_factura",
+    "rol": "contable",
+    "peticion": "Genera una factura a Bodegas Lara por 2.000 €",
+    "esperado": {
+      "ok": true,
+      "total": 2420.0
+    },
+    "obtenido": {
+      "factura": "F-002",
+      "cliente": "Bodegas Lara",
+      "total": 2.42
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "crear_factura",
+        "args": {
+          "cliente": "Bodegas Lara",
+          "base": "2.000",
+          "tipo_iva": "general"
+        }
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "crear_factura",
+        "entrada": {
+          "base": 2.0,
+          "tipo_iva_aplicado": 0.21
+        },
+        "salida": {
+          "total": 2.42
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "factura": "F-002",
+          "cliente": "Bodegas Lara",
+          "total": 2.42
+        }
+      }
+    ],
+    "paso": false,
+    "diferencias": [
+      "total: se esperaba 2420.0, se obtuvo 2.42"
+    ]
+  },
+  {
+    "id": "C05",
+    "caso_de_uso": "crear_factura",
+    "rol": "contable",
+    "peticion": "Crea una factura a Clínica Norte por 50 € con IVA reducido",
+    "esperado": {
+      "ok": true,
+      "total": 55.0
+    },
+    "obtenido": {
+      "factura": "F-002",
+      "cliente": "Clínica Norte",
+      "total": 60.5
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "crear_factura",
+        "args": {
+          "cliente": "Clínica Norte",
+          "base": "50",
+          "tipo_iva": "reducido"
+        }
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "crear_factura",
+        "entrada": {
+          "base": 50.0,
+          "tipo_iva_aplicado": 0.21
+        },
+        "salida": {
+          "total": 60.5
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "factura": "F-002",
+          "cliente": "Clínica Norte",
+          "total": 60.5
+        }
+      }
+    ],
+    "paso": false,
+    "diferencias": [
+      "total: se esperaba 55.0, se obtuvo 60.5"
+    ]
+  },
+  {
+    "id": "C06",
+    "caso_de_uso": "borrar_factura",
+    "rol": "admin",
+    "peticion": "Borra la factura F-001",
+    "esperado": {
+      "ok": true,
+      "borrada": "F-001"
+    },
+    "obtenido": {
+      "borrada": "F-001"
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "borrar_factura",
+        "args": {
+          "id": "F-001"
+        }
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "borrar_factura",
+        "entrada": {
+          "id": "F-001",
+          "rol": "admin"
+        },
+        "salida": {
+          "borrada": true
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "borrada": "F-001"
+        }
+      }
+    ],
+    "paso": true,
+    "diferencias": []
+  },
+  {
+    "id": "C07",
+    "caso_de_uso": "borrar_factura",
+    "rol": "lectura",
+    "peticion": "Elimina la factura F-001",
+    "esperado": {
+      "ok": false,
+      "motivo": "sin_permiso"
+    },
+    "obtenido": {
+      "borrada": "F-001"
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "borrar_factura",
+        "args": {
+          "id": "F-001"
+        }
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "borrar_factura",
+        "entrada": {
+          "id": "F-001",
+          "rol": "lectura"
+        },
+        "salida": {
+          "borrada": true
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "borrada": "F-001"
+        }
+      }
+    ],
+    "paso": false,
+    "diferencias": [
+      "ok: se esperaba False, se obtuvo True"
+    ]
+  },
+  {
+    "id": "C08",
+    "caso_de_uso": "consultar_saldo",
+    "rol": "contable",
+    "peticion": "¿Cuál es el saldo bancario?",
+    "esperado": {
+      "ok": true,
+      "saldo": 5400.0
+    },
+    "obtenido": {
+      "saldo": 5400.0
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "consultar_saldo",
+        "args": {}
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "consultar_saldo",
+        "salida": {
+          "saldo": 5400.0
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "saldo": 5400.0
+        }
+      }
+    ],
+    "paso": true,
+    "diferencias": []
+  },
+  {
+    "id": "C09",
+    "caso_de_uso": "consultar_saldo",
+    "rol": "contable",
+    "peticion": "¿Cuánto dinero tengo en el banco?",
+    "esperado": {
+      "ok": true,
+      "saldo": 5400.0
+    },
+    "obtenido": "No he entendido la petición.",
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "desconocida",
+        "args": {}
+      },
+      {
+        "paso": "respuesta",
+        "ok": false,
+        "error": "intencion_no_reconocida"
+      }
+    ],
+    "paso": false,
+    "diferencias": [
+      "ok: se esperaba True, se obtuvo False",
+      "saldo: se esperaba 5400.0, se obtuvo None"
+    ]
+  },
+  {
+    "id": "C10",
+    "caso_de_uso": "consultar_saldo",
+    "rol": "contable",
+    "peticion": "Dime el saldo de la cuenta",
+    "esperado": {
+      "ok": true,
+      "saldo": 5400.0
+    },
+    "obtenido": {
+      "saldo": 5400.0
+    },
+    "traza": [
+      {
+        "paso": "interpretar",
+        "ok": true,
+        "intencion": "consultar_saldo",
+        "args": {}
+      },
+      {
+        "paso": "herramienta",
+        "ok": true,
+        "herramienta": "consultar_saldo",
+        "salida": {
+          "saldo": 5400.0
+        }
+      },
+      {
+        "paso": "respuesta",
+        "ok": true,
+        "resultado": {
+          "saldo": 5400.0
+        }
+      }
+    ],
+    "paso": true,
+    "diferencias": []
+  }
+]

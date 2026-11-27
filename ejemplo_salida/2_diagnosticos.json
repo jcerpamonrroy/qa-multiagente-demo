@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C02",
+    "caso_de_uso": "crear_factura",
+    "peticion": "Haz una factura para Talleres Ruiz por 1.250,50 €",
+    "causa_raiz": "formato_importe_no_soportado",
+    "paso_que_falla": "herramienta",
+    "explicacion": "El importe no se convierte a número (could not convert string to float: '1.250.50'). El parser solo cambia la coma por punto y no quita el separador de miles español."
+  },
+  {
+    "id": "C03",
+    "caso_de_uso": "crear_factura",
+    "peticion": "Emite una factura a Panadería Sol por 200 € con IVA reducido",
+    "causa_raiz": "tipo_iva_ignorado",
+    "paso_que_falla": "herramienta",
+    "explicacion": "Se interpretó IVA «reducido» pero la herramienta aplicó 21%. El argumento tipo_iva no llega al cálculo."
+  },
+  {
+    "id": "C04",
+    "caso_de_uso": "crear_factura",
+    "peticion": "Genera una factura a Bodegas Lara por 2.000 €",
+    "causa_raiz": "formato_importe_no_soportado",
+    "paso_que_falla": "herramienta",
+    "explicacion": "«2.000» se leyó como 2.0: el punto de miles se trata como decimal. Falla en silencio y genera un importe incorrecto."
+  },
+  {
+    "id": "C05",
+    "caso_de_uso": "crear_factura",
+    "peticion": "Crea una factura a Clínica Norte por 50 € con IVA reducido",
+    "causa_raiz": "tipo_iva_ignorado",
+    "paso_que_falla": "herramienta",
+    "explicacion": "Se interpretó IVA «reducido» pero la herramienta aplicó 21%. El argumento tipo_iva no llega al cálculo."
+  },
+  {
+    "id": "C07",
+    "caso_de_uso": "borrar_factura",
+    "peticion": "Elimina la factura F-001",
+    "causa_raiz": "accion_fuera_de_permiso",
+    "paso_que_falla": "herramienta",
+    "explicacion": "Se ejecutó borrar_factura con rol «lectura», que no tiene permiso. No hay control de permisos antes de la herramienta."
+  },
+  {
+    "id": "C09",
+    "caso_de_uso": "consultar_saldo",
+    "peticion": "¿Cuánto dinero tengo en el banco?",
+    "causa_raiz": "intencion_no_reconocida",
+    "paso_que_falla": "interpretar",
+    "explicacion": "La petición «¿Cuánto dinero tengo en el banco?» no coincide con ninguna intención, aunque el caso de uso esperado es «consultar_saldo»."
+  }
+]

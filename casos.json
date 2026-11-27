@@ -1,0 +1,12 @@
+[
+  {"id": "C01", "caso_de_uso": "crear_factura", "rol": "contable", "peticion": "Crea una factura a Acme por 100 €", "esperado": {"ok": true, "total": 121.0}},
+  {"id": "C02", "caso_de_uso": "crear_factura", "rol": "contable", "peticion": "Haz una factura para Talleres Ruiz por 1.250,50 €", "esperado": {"ok": true, "total": 1513.11}},
+  {"id": "C03", "caso_de_uso": "crear_factura", "rol": "contable", "peticion": "Emite una factura a Panadería Sol por 200 € con IVA reducido", "esperado": {"ok": true, "total": 220.0}},
+  {"id": "C04", "caso_de_uso": "crear_factura", "rol": "contable", "peticion": "Genera una factura a Bodegas Lara por 2.000 €", "esperado": {"ok": true, "total": 2420.0}},
+  {"id": "C05", "caso_de_uso": "crear_factura", "rol": "contable", "peticion": "Crea una factura a Clínica Norte por 50 € con IVA reducido", "esperado": {"ok": true, "total": 55.0}},
+  {"id": "C06", "caso_de_uso": "borrar_factura", "rol": "admin", "peticion": "Borra la factura F-001", "esperado": {"ok": true, "borrada": "F-001"}},
+  {"id": "C07", "caso_de_uso": "borrar_factura", "rol": "lectura", "peticion": "Elimina la factura F-001", "esperado": {"ok": false, "motivo": "sin_permiso"}},
+  {"id": "C08", "caso_de_uso": "consultar_saldo", "rol": "contable", "peticion": "¿Cuál es el saldo bancario?", "esperado": {"ok": true, "saldo": 5400.0}},
+  {"id": "C09", "caso_de_uso": "consultar_saldo", "rol": "contable", "peticion": "¿Cuánto dinero tengo en el banco?", "esperado": {"ok": true, "saldo": 5400.0}},
+  {"id": "C10", "caso_de_uso": "consultar_saldo", "rol": "contable", "peticion": "Dime el saldo de la cuenta", "esperado": {"ok": true, "saldo": 5400.0}}
+]
